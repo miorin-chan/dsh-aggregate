@@ -1,0 +1,10 @@
+name: '@local/dsh-aggregate-duplicate'
+version: 0.1.0
+private: true
+plugins:
+  - name: alpha
+    spec: link:./plugins/alpha
+    enabled: true
+  - name: beta
+    spec: link:./plugins/beta
+    enabled: true

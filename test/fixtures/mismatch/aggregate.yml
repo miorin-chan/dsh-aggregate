@@ -1,0 +1,7 @@
+name: '@local/dsh-aggregate-mismatch'
+version: 0.1.0
+private: true
+plugins:
+  - name: declared
+    spec: link:./plugins/actual
+    enabled: true

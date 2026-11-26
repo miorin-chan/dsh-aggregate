@@ -1,0 +1,16 @@
+name: '@local/dsh-aggregate-fixture'
+version: 0.1.0
+private: true
+description: Fixture for the dsh-aggregate tests.
+license: MIT
+keywords:
+  - dsh-plugin
+engines:
+  dsh: '>=0.2.2-rc.5'
+plugins:
+  - name: alpha
+    spec: link:./plugins/alpha
+    enabled: true
+  - name: beta
+    spec: link:./plugins/beta
+    enabled: true

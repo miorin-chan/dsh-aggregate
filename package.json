@@ -1,0 +1,71 @@
+{
+  "name": "@miorin/dsh-aggregate",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "description": "Shared TypeScript runtime and manifest generator for DeepSeek Harness aggregate plugin bundles.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-bundle",
+    "aggregate"
+  ],
+  "bin": {
+    "dsh-aggregate": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/runtime/index.d.ts",
+      "default": "./dist/runtime/index.js"
+    },
+    "./client": {
+      "types": "./dist/runtime/client.d.ts",
+      "default": "./dist/runtime/client.js"
+    },
+    "./controller": {
+      "types": "./dist/runtime/controller.d.ts",
+      "default": "./dist/runtime/controller.js"
+    },
+    "./host": {
+      "types": "./dist/runtime/host.d.ts",
+      "default": "./dist/runtime/host.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miorin-chan/dsh-aggregate.git"
+  },
+  "homepage": "https://github.com/miorin-chan/dsh-aggregate#readme",
+  "bugs": {
+    "url": "https://github.com/miorin-chan/dsh-aggregate/issues"
+  },
+  "scripts": {
+    "build": "node src/build.mts",
+    "prepare": "npm run build 1>&2",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test",
+    "test": "npm run build && npm run test:unit",
+    "check": "npm run build && npm run typecheck && npm run test:unit && node src/build.mts --check"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.7.3",
+    "yaml": "2.9.1"
+  }
+}

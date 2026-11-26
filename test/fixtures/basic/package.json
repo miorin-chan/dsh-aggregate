@@ -1,0 +1,12 @@
+{
+  "name": "@local/dsh-aggregate-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "true"
+  },
+  "dependencies": {
+    "left-pad": "1.0.0"
+  }
+}

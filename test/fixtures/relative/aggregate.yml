@@ -1,0 +1,7 @@
+name: '@local/dsh-aggregate-relative'
+version: 0.1.0
+private: true
+plugins:
+  - name: alpha
+    spec: link:./plugins/alpha
+    enabled: true

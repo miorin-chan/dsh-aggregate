@@ -1,0 +1,6 @@
+{
+  "name": "@local/dsh-aggregate-mismatch",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module"
+}

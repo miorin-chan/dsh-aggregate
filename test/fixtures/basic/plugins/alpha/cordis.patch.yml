@@ -1,0 +1,11 @@
+# Alpha's own bundle row. The aggregate must copy this row, not rename it.
+- insert:
+    - id: alpha
+      name: alpha
+      config:
+        enabled: true
+        mode: !!js "process.platform === 'win32' ? 'win' : 'posix'"
+        plain: !!js process.platform === 'win32'
+        note: |
+          first line
+          second line

@@ -1,0 +1,6 @@
+- insert:
+    - id: alpha
+      name: alpha
+- override:
+    - id: alpha
+      disabled: true

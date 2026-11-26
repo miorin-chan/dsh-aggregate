@@ -1,0 +1,6 @@
+{
+  "name": "@local/dsh-aggregate-missing-patch",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module"
+}
