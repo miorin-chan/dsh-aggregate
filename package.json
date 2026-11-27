@@ -36,6 +36,7 @@
     "dist",
     "README.md",
     "README.zh.md",
+    "DESIGN.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
