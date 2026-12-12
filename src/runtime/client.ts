@@ -15,6 +15,7 @@ import {
   createAggregateRestoreController,
   createAggregateSettingsController,
   escapeCssAttrValue,
+  listAllBundles,
   restoreAggregateDefaults,
   toggleMemberRow,
   type ActiveMembersSource,
@@ -602,7 +603,7 @@ function usePluginInventory(
     const load = async () => {
       try {
         const [bundlesResult, pluginsResult] = await Promise.all([
-          manager.listBundles(),
+          listAllBundles(manager),
           includePlugins && typeof manager.listPlugins === 'function'
             ? manager.listPlugins()
             : Promise.resolve(undefined),

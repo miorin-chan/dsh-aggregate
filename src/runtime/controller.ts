@@ -95,12 +95,29 @@ export interface BundleInfoLike {
 }
 
 export interface PluginManagerRemoteLike {
-  listBundles(): Promise<{ ok: true; value: readonly BundleInfoLike[] } | { ok: false }>
+  listBundles(options?: Readonly<Record<string, never>>): Promise<{ ok: true; value: readonly BundleInfoLike[] } | { ok: false }>
   listPlugins?(): Promise<{ ok: true; value: readonly PluginInfoLike[] } | { ok: false }>
   setPluginEnabled?(
     entryId: string,
     enabled: boolean,
   ): Promise<{ ok: true; value: ChangeResultLike } | { ok: false }>
+}
+
+/**
+ * Call Client `pluginManager.listBundles({})` for DSH 0.3.0+ strict positional arity,
+ * falling back to 0 arguments when running on legacy DSH 0.2.2/0.2.3 gateways.
+ */
+export async function listAllBundles(
+  manager: Pick<PluginManagerRemoteLike, 'listBundles'>,
+): ReturnType<PluginManagerRemoteLike['listBundles']> {
+  try {
+    return await manager.listBundles({})
+  } catch (error) {
+    if (error instanceof Error && /expected 0 argument/.test(error.message)) {
+      return await (manager.listBundles as () => ReturnType<PluginManagerRemoteLike['listBundles']>)()
+    }
+    throw error
+  }
 }
 
 export interface AggregateRuntimeContext {
@@ -467,7 +484,7 @@ export async function restoreAggregateDefaults(
   if (!manager || typeof manager.setPluginEnabled !== 'function') {
     return { status: 'unavailable', changed: 0, failed: 0 }
   }
-  const bundlesResult = await manager.listBundles()
+  const bundlesResult = await listAllBundles(manager)
   if (!bundlesResult.ok) {
     return { status: 'unavailable', changed: 0, failed: 0 }
   }

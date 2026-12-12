@@ -10,6 +10,7 @@ import {
   buildRawRowsHideStyle,
   computeRestoreDiff,
   createAggregateSettingsController,
+  listAllBundles,
   resolveLocalizedText,
   resolveLocalizedTitle,
   restoreAggregateDefaults,
@@ -1119,6 +1120,152 @@ test('RestoreDefaultsAction uses native Button and Modal with scoped styles acro
     assert.notEqual(closeLabelsByLang.get('zh-CN'), closeLabelsByLang.get('en'))
 
     disposeAlpha()
+  } finally {
+    cleanup?.()
+  }
+})
+
+test('listAllBundles satisfies DSH 0.3.0 strict 1-arg arity, falls back on legacy 0-arg gateway, and rethrows real errors', async t => {
+  const seen030: unknown[][] = []
+  const manager030: PluginManagerRemoteLike = {
+    async listBundles(...args: unknown[]) {
+      seen030.push(args)
+      if (args.length !== 1) {
+        throw new Error(`client api: pluginManager/listBundles expected 1 argument(s), got ${args.length}`)
+      }
+      return {
+        ok: true,
+        value: [{
+          name: '@miorin/agg',
+          enabled: true,
+          rows: [{ rowId: 'alpha', moduleName: '@miorin/alpha', entryId: 'e-alpha' }],
+        }],
+      }
+    },
+    async listPlugins() {
+      return { ok: true, value: [{ entryId: 'e-alpha', moduleName: '@miorin/alpha', enabled: false }] }
+    },
+    async setPluginEnabled() {
+      return { ok: true, value: { application: 'applied' } }
+    },
+  }
+
+  const restore030 = await restoreAggregateDefaults(manager030, '@miorin/agg', { '@miorin/alpha': true })
+  assert.deepEqual(restore030, { status: 'restored', changed: 1, failed: 0 })
+  assert.equal(seen030.length, 1)
+  assert.deepEqual(seen030[0], [{}])
+
+  const seenLegacy: unknown[][] = []
+  const managerLegacy: PluginManagerRemoteLike = {
+    async listBundles(...args: unknown[]) {
+      seenLegacy.push(args)
+      if (args.length !== 0) {
+        throw new Error(`client api: pluginManager/listBundles expected 0 argument(s), got ${args.length}`)
+      }
+      return { ok: true, value: [{ name: '@miorin/agg', enabled: true, rows: [] }] }
+    },
+  }
+  const legacyRes = await listAllBundles(managerLegacy)
+  assert.equal(legacyRes.ok, true)
+  assert.deepEqual(seenLegacy, [[{}], []])
+
+  let transportCalls = 0
+  await assert.rejects(
+    () => listAllBundles({
+      async listBundles() {
+        transportCalls += 1
+        throw new Error('transport failed')
+      },
+    }),
+    /transport failed/,
+  )
+  assert.equal(transportCalls, 1)
+
+  // Verify AggregateConfigPanel client effect passes options object to pluginManager.listBundles
+  const dir = copyFixture('basic', t)
+  const generated = runCli(dir, 'generate')
+  assert.equal(generated.status, 0, generated.output)
+  const clientCode = await compileGeneratedClient(dir, '@local/dsh-aggregate-fixture')
+  let loaded: { id: string; factory: (req: (id: string) => unknown) => Record<string, unknown> } | undefined
+  vm.runInNewContext(clientCode, {
+    window: { __ModuleLoader__: { load(payload: typeof loaded) { loaded = payload } } },
+  })
+  const effects: Array<() => void | (() => void)> = []
+  const stateValues: unknown[] = []
+  let stateIndex = 0
+  const mod = loaded!.factory(id => {
+    if (id === 'react') {
+      return {
+        Fragment: Symbol('Fragment'),
+        createElement: (type: unknown, props: unknown, ...children: unknown[]) => ({ type, props, children }),
+        useEffect: (fn: () => void | (() => void)) => { effects.push(fn) },
+        useId: () => 'arity-test-id',
+        useRef: (v: unknown) => ({ current: v }),
+        useState: (v: unknown) => {
+          const idx = stateIndex++
+          if (!(idx in stateValues)) stateValues[idx] = v
+          return [stateValues[idx], (next: unknown) => {
+            stateValues[idx] = typeof next === 'function' ? (next as (prev: unknown) => unknown)(stateValues[idx]) : next
+          }]
+        },
+        useSyncExternalStore: (_sub: unknown, get: () => unknown) => get(),
+      }
+    }
+    if (id === '@deepseek-ai/dsh-client-ui-primitives') {
+      return {
+        Button: () => null,
+        IconChevronRightOutlineRegular: () => null,
+        IconChevronsUpDownOutlineMedium: () => null,
+        Modal: () => null,
+        PluginArtworkSubagent: () => null,
+        Switch: () => null,
+        Tooltip: ({ children }: { children: unknown }) => children,
+      }
+    }
+    throw new Error(`unexpected require: ${id}`)
+  }) as { apply: (ctx: AggregateRuntimeContext) => void }
+
+  const clientCalls: unknown[][] = []
+  const slots = createFakeSlots()
+  slots.declare('plugins.bundle.config', { kind: 'keyed', scope: 'root' })
+  slots.declare('plugins.detail.actions', { kind: 'list', scope: 'root' })
+  let cleanup: (() => void) | undefined
+  mod.apply({
+    slots,
+    remote: {
+      pluginManager: {
+        async listBundles(...args: unknown[]) {
+          clientCalls.push(args)
+          if (args.length !== 1) {
+            throw new Error(`client api: pluginManager/listBundles expected 1 argument(s), got ${args.length}`)
+          }
+          return { ok: true, value: [] }
+        },
+        async listPlugins() {
+          return { ok: true, value: [] }
+        },
+      },
+      $on: () => () => {},
+    },
+    on: () => () => {},
+    effect(cb) {
+      const res = cb()
+      if (typeof res === 'function') cleanup = res
+    },
+  })
+  try {
+    const panelFactory = slots.factories.get('dsh-aggregate.config:@local/dsh-aggregate-fixture')!
+    stateIndex = 0
+    ;(panelFactory.component as (p: Record<string, unknown>) => unknown)({
+      view: 'page',
+      canToggle: true,
+      renderSlot: () => null,
+    })
+    for (const run of effects) run()
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(clientCalls.length, 1)
+    assert.equal(clientCalls[0].length, 1)
+    assert.deepEqual(Object.entries(clientCalls[0][0] as Record<string, unknown>), [])
   } finally {
     cleanup?.()
   }
