@@ -1,7 +1,6 @@
 {
   "name": "@miorin/dsh-aggregate",
-  "version": "0.1.0",
-  "private": false,
+  "version": "0.1.1",
   "license": "MIT",
   "type": "module",
   "description": "Shared TypeScript runtime and manifest generator for DeepSeek Harness aggregate plugin bundles.",
