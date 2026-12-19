@@ -30,10 +30,12 @@ import {
 
 function buildMemberListStyles(bundleName: string): string {
   const scope = `[data-dsh-aggregate-config="${escapeCssAttrValue(bundleName)}"]`
+  const knobs = `${scope} .dsh-aggregate-member-settings [data-knobs-scope]`
   return `
   .dsh-aggregate-members-root${scope} {
     display: grid;
     min-inline-size: 0;
+    container-type: inline-size;
   }
   ${scope} .dsh-aggregate-member-list {
     list-style: none;
@@ -44,27 +46,27 @@ function buildMemberListStyles(bundleName: string): string {
   ${scope} .dsh-aggregate-member-row {
     display: grid;
     gap: 0;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--dsw-alias-border-l1);
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--dsw-alias-border-l1);
   }
   ${scope} .dsh-aggregate-member-row:first-child {
-    padding-top: 4px;
+    padding-top: 2px;
   }
   ${scope} .dsh-aggregate-member-row:last-child {
-    padding-bottom: 4px;
+    padding-bottom: 2px;
     border-bottom: 0;
   }
   ${scope} .dsh-aggregate-member-main {
     display: grid;
     grid-template-columns: 26px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 8px 10px;
+    gap: 6px 10px;
   }
   ${scope} .dsh-aggregate-member-icon {
     box-sizing: border-box;
     display: grid;
     place-items: center;
-    align-self: start;
+    align-self: center;
     inline-size: 26px;
     block-size: 26px;
     padding: 0;
@@ -98,7 +100,7 @@ function buildMemberListStyles(bundleName: string): string {
     align-items: center;
     gap: 6px;
     font-size: 13px;
-    line-height: 19px;
+    line-height: 18px;
     font-weight: 500;
     color: var(--dsw-alias-label-primary);
     overflow-wrap: anywhere;
@@ -108,7 +110,7 @@ function buildMemberListStyles(bundleName: string): string {
     align-items: center;
     gap: 4px;
     max-inline-size: 100%;
-    padding: 2px 6px;
+    padding: 1px 6px;
     margin-inline: -6px 0;
     border: 0;
     border-radius: 6px;
@@ -140,16 +142,49 @@ function buildMemberListStyles(bundleName: string): string {
     }
   }
   ${scope} .dsh-aggregate-member-settings {
-    margin: 6px 0 2px 12px;
-    padding: 2px 0 4px 16px;
+    margin: 4px 0 2px 12px;
+    padding: 2px 0 2px 12px;
     border-left: 1px solid var(--dsw-alias-border-l1);
     min-inline-size: 0;
   }
-  @media (max-width: 520px) {
+  @container (max-width: 520px) {
     ${scope} .dsh-aggregate-member-settings {
       margin-left: 6px;
-      padding-left: 12px;
+      padding-left: 10px;
     }
+  }
+  ${knobs} .knobs-row {
+    gap: 6px 12px;
+    padding: 4px 0;
+  }
+  ${knobs} .knobs-item:first-child > .knobs-row {
+    padding-top: 2px;
+  }
+  ${knobs} .knobs-item:last-child > .knobs-row:last-child {
+    padding-bottom: 2px;
+  }
+  ${knobs} .knobs-icon {
+    height: 18px;
+    margin-top: 0;
+  }
+  ${knobs} .knobs-copy {
+    gap: 2px;
+  }
+  ${knobs} .knobs-title {
+    font-size: 12.5px;
+    line-height: 18px;
+  }
+  ${knobs} .knobs-desc,
+  ${knobs} .knobs-preview,
+  ${knobs} .knobs-feedback {
+    font-size: 11.5px;
+    line-height: 16px;
+  }
+  ${knobs} .knobs-feedback {
+    margin-top: 2px;
+  }
+  ${knobs} .knobs-item:not(:last-child) > .knobs-feedback {
+    margin-bottom: 6px;
   }
   ${scope} .dsh-aggregate-member-failed-tag {
     display: inline-flex;
@@ -163,9 +198,9 @@ function buildMemberListStyles(bundleName: string): string {
     background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent);
   }
   ${scope} .dsh-aggregate-member-desc {
-    margin: 2px 0 0;
+    margin: 1px 0 0;
     font-size: 12px;
-    line-height: 17px;
+    line-height: 16px;
     color: var(--dsw-alias-label-tertiary);
     white-space: nowrap;
     overflow: hidden;

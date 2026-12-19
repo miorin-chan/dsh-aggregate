@@ -1039,6 +1039,10 @@ test('RestoreDefaultsAction uses native Button and Modal with scoped styles acro
     const panelStyle = String(panelNodes.find(n => n.type === 'style')?.children?.[0] ?? '')
     assert.match(panelStyle, /\[data-dsh-aggregate-config="@local\/dsh-aggregate-fixture"\]/)
     assert.match(panelStyle, /@media \(hover: hover\)[\s\S]*\.dsh-aggregate-member-toggle:hover/)
+    assert.match(panelStyle, /container-type:\s*inline-size/)
+    assert.match(panelStyle, /@container \(max-width: 520px\)[\s\S]*\.dsh-aggregate-member-settings/)
+    assert.match(panelStyle, /border-bottom:\s*0\.5px solid var\(--dsw-alias-border-l1\)/)
+    assert.match(panelStyle, /\.dsh-aggregate-member-settings \[data-knobs-scope\] \.knobs-row/)
     assert.match(panelStyle, /--dsw-alias-state-business-primary/)
     assert.doesNotMatch(panelStyle, /--dsw-alias-brand-primary/)
 
