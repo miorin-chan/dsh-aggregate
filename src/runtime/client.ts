@@ -46,14 +46,14 @@ function buildMemberListStyles(bundleName: string): string {
   ${scope} .dsh-aggregate-member-row {
     display: grid;
     gap: 0;
-    padding: 6px 0;
+    padding: 8px 0;
     border-bottom: 0.5px solid var(--dsw-alias-border-l1);
   }
   ${scope} .dsh-aggregate-member-row:first-child {
-    padding-top: 2px;
+    padding-top: 4px;
   }
   ${scope} .dsh-aggregate-member-row:last-child {
-    padding-bottom: 2px;
+    padding-bottom: 4px;
     border-bottom: 0;
   }
   ${scope} .dsh-aggregate-member-main {
@@ -111,7 +111,7 @@ function buildMemberListStyles(bundleName: string): string {
     gap: 4px;
     max-inline-size: 100%;
     padding: 1px 6px;
-    margin-inline: -6px 0;
+    margin: -1px 0 -1px -6px;
     border: 0;
     border-radius: 6px;
     background: transparent;
@@ -142,49 +142,31 @@ function buildMemberListStyles(bundleName: string): string {
     }
   }
   ${scope} .dsh-aggregate-member-settings {
-    margin: 4px 0 2px 12px;
-    padding: 2px 0 2px 12px;
-    border-left: 1px solid var(--dsw-alias-border-l1);
+    margin: 8px 0 4px 36px;
+    padding: 6px 14px;
+    border-radius: var(--dsw-radius-lg, 10px);
+    background: var(--dsw-alias-bg-module-platform);
     min-inline-size: 0;
   }
   @container (max-width: 520px) {
     ${scope} .dsh-aggregate-member-settings {
-      margin-left: 6px;
-      padding-left: 10px;
+      margin-left: 0;
+      padding: 6px 12px;
     }
   }
-  ${knobs} .knobs-row {
-    gap: 6px 12px;
-    padding: 4px 0;
-  }
-  ${knobs} .knobs-item:first-child > .knobs-row {
-    padding-top: 2px;
-  }
-  ${knobs} .knobs-item:last-child > .knobs-row:last-child {
-    padding-bottom: 2px;
-  }
-  ${knobs} .knobs-icon {
-    height: 18px;
-    margin-top: 0;
-  }
-  ${knobs} .knobs-copy {
-    gap: 2px;
-  }
-  ${knobs} .knobs-title {
-    font-size: 12.5px;
-    line-height: 18px;
-  }
-  ${knobs} .knobs-desc,
-  ${knobs} .knobs-preview,
-  ${knobs} .knobs-feedback {
-    font-size: 11.5px;
-    line-height: 16px;
-  }
-  ${knobs} .knobs-feedback {
-    margin-top: 2px;
-  }
-  ${knobs} .knobs-item:not(:last-child) > .knobs-feedback {
-    margin-bottom: 6px;
+  /* Compatibility bridge for member plugins still bundling @miorin/dsh-plugin-knobs-ui@0.1.1; remove once all members rebuild. */
+  ${knobs} .knobs-heading { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--dsw-alias-label-secondary); }
+  ${knobs} .knobs-row { gap: 8px 12px; padding: 8px 0; }
+  ${knobs} .knobs-icon { height: 18px; margin-top: 0; color: var(--dsw-alias-label-tertiary); }
+  ${knobs} .knobs-icon > svg { width: 14px; height: 14px; }
+  ${knobs} .knobs-title { font-size: 12.5px; line-height: 18px; }
+  ${knobs} .knobs-desc, ${knobs} .knobs-preview, ${knobs} .knobs-feedback { font-size: 11.5px; line-height: 16px; }
+  ${knobs} .knobs-control [role='tablist'] > button[role='tab'] { height: 22px; padding: 0 10px; font-size: 12px; line-height: 18px; }
+  ${knobs} .knobs-control :has(> input), ${knobs} .knobs-reset-button { height: 28px; }
+  ${knobs} .knobs-reset-button { width: 28px; }
+  ${knobs} .knobs-control input { font-size: 12.5px; line-height: 18px; }
+  @media (pointer: coarse) {
+    ${knobs} .knobs-control input { font-size: 16px; }
   }
   ${scope} .dsh-aggregate-member-failed-tag {
     display: inline-flex;
@@ -198,7 +180,7 @@ function buildMemberListStyles(bundleName: string): string {
     background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent);
   }
   ${scope} .dsh-aggregate-member-desc {
-    margin: 1px 0 0;
+    margin: 2px 0 0;
     font-size: 12px;
     line-height: 16px;
     color: var(--dsw-alias-label-tertiary);
