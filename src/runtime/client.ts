@@ -914,8 +914,8 @@ export function createAggregateSettingsRuntime(
                                 'aria-controls': settingsBodyId,
                                 onClick: () => { toggleExpanded(item.member) },
                               },
-                              createElement(ChevronArrow, { className: 'dsh-aggregate-chevron' }),
                               createElement('span', null, item.title),
+                              createElement(ChevronArrow, { className: 'dsh-aggregate-chevron' }),
                             )
                             : createElement('span', null, item.title),
                           item.failed
@@ -1068,8 +1068,8 @@ export function createAggregateSettingsRuntime(
                 'aria-expanded': showRawRows,
                 onClick: () => { setShowRawRows(prev => !prev) },
               },
-              createElement(ChevronArrow, { className: 'dsh-aggregate-raw-chevron' }),
               showRawRows ? labels.hideRawComponents : labels.showRawComponents,
+              createElement(ChevronArrow, { className: 'dsh-aggregate-raw-chevron' }),
             ),
           ),
         )
