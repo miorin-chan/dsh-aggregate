@@ -142,31 +142,32 @@ function buildMemberListStyles(bundleName: string): string {
     }
   }
   ${scope} .dsh-aggregate-member-settings {
-    margin: 8px 0 4px 36px;
-    padding: 6px 14px;
-    border-radius: var(--dsw-radius-lg, 10px);
-    background: var(--dsw-alias-bg-module-platform);
+    margin: 6px 0 4px 36px;
+    padding: 2px 0;
     min-inline-size: 0;
   }
   @container (max-width: 520px) {
     ${scope} .dsh-aggregate-member-settings {
-      margin-left: 0;
-      padding: 6px 12px;
+      margin-left: 16px;
     }
   }
   /* Compatibility bridge for member plugins still bundling @miorin/dsh-plugin-knobs-ui@0.1.1; remove once all members rebuild. */
   ${knobs} .knobs-heading { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--dsw-alias-label-secondary); }
-  ${knobs} .knobs-row { gap: 8px 12px; padding: 8px 0; }
-  ${knobs} .knobs-icon { height: 18px; margin-top: 0; color: var(--dsw-alias-label-tertiary); }
-  ${knobs} .knobs-icon > svg { width: 14px; height: 14px; }
-  ${knobs} .knobs-title { font-size: 12.5px; line-height: 18px; }
+  ${knobs} .knobs-item + .knobs-item { border-top: 0; }
+  ${knobs} .knobs-row { gap: 8px 12px; padding: 6px 0; }
+  ${knobs} .knobs-icon { display: none; }
+  ${knobs} .knobs-title { font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--dsw-alias-label-secondary); }
   ${knobs} .knobs-desc, ${knobs} .knobs-preview, ${knobs} .knobs-feedback { font-size: 11.5px; line-height: 16px; }
+  ${knobs} .knobs-control [role='switch'] { transform: scale(0.88); opacity: 0.85; }
   ${knobs} .knobs-control [role='tablist'] > button[role='tab'] { height: 22px; padding: 0 10px; font-size: 12px; line-height: 18px; }
   ${knobs} .knobs-control :has(> input), ${knobs} .knobs-reset-button { height: 28px; }
   ${knobs} .knobs-reset-button { width: 28px; }
   ${knobs} .knobs-control input { font-size: 12.5px; line-height: 18px; }
   @media (pointer: coarse) {
     ${knobs} .knobs-control input { font-size: 16px; }
+  }
+  @container (max-width: 520px) {
+    ${knobs} .knobs-row > .knobs-control { padding-inline-start: 0; }
   }
   ${scope} .dsh-aggregate-member-failed-tag {
     display: inline-flex;
