@@ -1042,7 +1042,7 @@ test('RestoreDefaultsAction uses native Button and Modal with scoped styles acro
     assert.match(panelStyle, /container-type:\s*inline-size/)
     assert.match(panelStyle, /@container \(max-width: 520px\)[\s\S]*\.dsh-aggregate-member-settings/)
     assert.match(panelStyle, /border-bottom:\s*0\.5px solid var\(--dsw-alias-border-l1\)/)
-    assert.match(panelStyle, /\.dsh-aggregate-member-settings[\s\S]*margin:\s*6px 0 4px 36px/)
+    assert.match(panelStyle, /\.dsh-aggregate-member-settings[\s\S]*margin:\s*6px 0 4px 48px/)
     assert.doesNotMatch(panelStyle, /\.dsh-aggregate-member-settings[\s\S]*--dsw-alias-bg-module-platform/)
     assert.match(panelStyle, /\.dsh-aggregate-member-settings \[data-knobs-scope\] \.knobs-row/)
     assert.match(panelStyle, /\.dsh-aggregate-member-settings \[data-knobs-scope\] \.knobs-control \[role='tablist'\] > button\[role='tab'\]/)

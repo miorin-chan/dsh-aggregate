@@ -46,7 +46,7 @@ function buildMemberListStyles(bundleName: string): string {
   ${scope} .dsh-aggregate-member-row {
     display: grid;
     gap: 0;
-    padding: 8px 0;
+    padding: 10px 0;
     border-bottom: 0.5px solid var(--dsw-alias-border-l1);
   }
   ${scope} .dsh-aggregate-member-row:first-child {
@@ -58,29 +58,30 @@ function buildMemberListStyles(bundleName: string): string {
   }
   ${scope} .dsh-aggregate-member-main {
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 6px 10px;
+    gap: 8px 12px;
   }
   ${scope} .dsh-aggregate-member-icon {
     box-sizing: border-box;
     display: grid;
     place-items: center;
     align-self: center;
-    inline-size: 26px;
-    block-size: 26px;
+    inline-size: 36px;
+    block-size: 36px;
     padding: 0;
-    border: 0.5px solid var(--dsw-alias-border-l3);
-    border-radius: var(--dsw-radius-sm, 6px);
-    background: transparent;
+    border: 0.5px solid var(--dsw-alias-border-l2);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--dsw-alias-label-primary) 3%, transparent);
     color: var(--dsw-alias-label-secondary);
     transition: opacity 120ms ease;
   }
-  ${scope} .dsh-aggregate-member-icon > img {
-    inline-size: 15px;
-    block-size: 15px;
+  ${scope} .dsh-aggregate-member-icon > img,
+  ${scope} .dsh-aggregate-member-icon > svg {
+    inline-size: 22px;
+    block-size: 22px;
     object-fit: contain;
-    border-radius: 3px;
+    border-radius: 4px;
   }
   ${scope} .dsh-aggregate-member-icon-btn {
     cursor: pointer;
@@ -99,8 +100,8 @@ function buildMemberListStyles(bundleName: string): string {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
-    line-height: 18px;
+    font-size: 14px;
+    line-height: 20px;
     font-weight: 500;
     color: var(--dsw-alias-label-primary);
     overflow-wrap: anywhere;
@@ -142,7 +143,7 @@ function buildMemberListStyles(bundleName: string): string {
     }
   }
   ${scope} .dsh-aggregate-member-settings {
-    margin: 6px 0 4px 36px;
+    margin: 6px 0 4px 48px;
     padding: 2px 0;
     min-inline-size: 0;
   }
@@ -183,7 +184,7 @@ function buildMemberListStyles(bundleName: string): string {
   ${scope} .dsh-aggregate-member-desc {
     margin: 2px 0 0;
     font-size: 12px;
-    line-height: 16px;
+    line-height: 17px;
     color: var(--dsw-alias-label-tertiary);
     white-space: nowrap;
     overflow: hidden;
@@ -853,9 +854,9 @@ export function createAggregateSettingsRuntime(
                   const notice = item.entryId !== undefined ? rowNotices[item.entryId] : undefined
                   const settingsBodyId = `${listId}-settings-${index}`
                   const iconNode = item.icon
-                    ? createElement('img', { src: item.icon, width: 15, height: 15, alt: '' })
+                    ? createElement('img', { src: item.icon, width: 22, height: 22, alt: '' })
                     : typeof PluginArtworkSubagent === 'function'
-                      ? createElement(PluginArtworkSubagent, { size: 15 })
+                      ? createElement(PluginArtworkSubagent, { size: 22 })
                       : null
                   const descParagraph = item.description
                     ? createElement('p', { className: 'dsh-aggregate-member-desc' }, item.description)
