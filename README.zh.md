@@ -1,5 +1,8 @@
 # @miorin/dsh-aggregate
 
+> [!WARNING]
+> **已退役并归档（2026-12-21）。** 静态次级 Atlas 聚合包已全面退场，改由 [**@miorin/dsh-atlas-atlas**](https://github.com/miorin-chan/dsh-atlas-atlas) 与 [**@miorin/dsh-atlas-profile**](https://github.com/miorin-chan/dsh-atlas-profile) 按需管理独立的 `@miorin/dsh-*` 插件。本聚合运行时与生成工具包同步归档，不再维护。
+
 DeepSeek Harness 聚合插件包的共享 TypeScript 运行时与清单生成器（`dsh-aggregate` CLI）。
 
 通过将公共设置面板提取、原生 `Modal`/`Button` 恢复默认操作以及 `SlotFactory` 控制器抽取为独立包，
